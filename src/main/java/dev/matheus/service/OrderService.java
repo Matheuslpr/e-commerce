@@ -1,6 +1,7 @@
 package dev.matheus.service;
 
 import dev.matheus.dto.OrderCreateDTO;
+import dev.matheus.exceptions.BusinessException;
 import dev.matheus.model.Order;
 import dev.matheus.model.OrderItem;
 import dev.matheus.model.Product;
@@ -14,9 +15,9 @@ import java.math.BigDecimal;
 @Service
 public class OrderService {
 
-    private OrderRepository repository;
-    private ProductService productService;
-    private ProductRepository productRepository;
+    private final OrderRepository repository;
+    private final ProductService productService;
+    private final ProductRepository productRepository;
 
     public OrderService(OrderRepository repository, ProductService productService, ProductRepository productRepository) {
         this.repository = repository;

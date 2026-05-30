@@ -19,10 +19,10 @@ import java.util.stream.Collectors;
 @Service
 public class StockMovementService {
 
-    private StockMovementRepository repository;
-    private ProductRepository productRepository;
-    private ProductService productService;
-    private StockMovementMapper mapper;
+    private final StockMovementRepository repository;
+    private final ProductRepository productRepository;
+    private final ProductService productService;
+    private final StockMovementMapper mapper;
 
     public StockMovementService(StockMovementRepository repository, ProductRepository productRepository, ProductService productService, StockMovementMapper mapper) {
         this.repository = repository;
