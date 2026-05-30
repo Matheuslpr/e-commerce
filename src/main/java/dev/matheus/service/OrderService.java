@@ -1,6 +1,6 @@
 package dev.matheus.service;
 
-import dev.matheus.dto.OrderCreateDTO;
+import dev.matheus.dto.OrderCreate;
 import dev.matheus.exceptions.BusinessException;
 import dev.matheus.model.Order;
 import dev.matheus.model.OrderItem;
@@ -26,12 +26,12 @@ public class OrderService {
     }
 
     @Transactional
-    public Order create(OrderCreateDTO dto) {
+    public Order create(OrderCreate dto) {
         Order order = new Order();
 
         BigDecimal total = BigDecimal.ZERO;
 
-        for (OrderCreateDTO.OrderItemDTO itemDto : dto.items()) {
+        for (OrderCreate.OrderItemDTO itemDto : dto.items()) {
             Product product = productService.findById(itemDto.productId());
 
             if (itemDto.quantity() <= 0) {

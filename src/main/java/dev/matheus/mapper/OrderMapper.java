@@ -1,6 +1,6 @@
 package dev.matheus.mapper;
 
-import dev.matheus.dto.OrderResponseDTO;
+import dev.matheus.dto.OrderResponse;
 import dev.matheus.model.Order;
 import org.springframework.stereotype.Component;
 
@@ -10,10 +10,10 @@ import java.util.stream.Collectors;
 @Component
 public class OrderMapper {
 
-    public OrderResponseDTO convertToDto(Order order) {
+    public OrderResponse convertToDto(Order order) {
         var items = order.getItems()
                 .stream()
-                .map(item -> new OrderResponseDTO.OrderItemResponseDTO(
+                .map(item -> new OrderResponse.OrderItemResponseDTO(
                         item.getProduct().getId(),
                         item.getProduct().getNameProduct(),
                         item.getUnitPrice(),
@@ -22,7 +22,7 @@ public class OrderMapper {
                 ))
                 .collect(Collectors.toList());
 
-        return new OrderResponseDTO(
+        return new OrderResponse(
                 order.getId(),
                 items,
                 order.getTotalPrice()

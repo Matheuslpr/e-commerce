@@ -1,7 +1,7 @@
 package dev.matheus.service;
 
-import dev.matheus.dto.StockMovementRequestDTO;
-import dev.matheus.dto.StockMovementResponseDTO;
+import dev.matheus.dto.StockMovementRequest;
+import dev.matheus.dto.StockMovementResponse;
 import dev.matheus.exceptions.BusinessException;
 import dev.matheus.exceptions.ResourceNotFoundException;
 import dev.matheus.mapper.StockMovementMapper;
@@ -31,21 +31,21 @@ public class StockMovementService {
         this.mapper = mapper;
     }
 
-    public List<StockMovementResponseDTO> findAll(){
+    public List<StockMovementResponse> findAll(){
         return repository.findAll()
                 .stream()
                 .map(mapper::convertToDto)
                 .collect(Collectors.toList());
     }
 
-    public StockMovementResponseDTO findById(Long movementId){
+    public StockMovementResponse findById(Long movementId){
         return repository.findById(movementId)
                 .map(mapper::convertToDto)
                 .orElseThrow(() -> new ResourceNotFoundException("Movimento de estoque não encontrado com o ID: " + movementId));
     }
 
     @Transactional
-    public StockMovementResponseDTO createStockMovement(StockMovementRequestDTO dto) {
+    public StockMovementResponse createStockMovement(StockMovementRequest dto) {
         Product product = productService.findById(dto.productId());
 
         switch (dto.movementType()){

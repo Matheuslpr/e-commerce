@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
 
-public record ProductCreateDTO(
+public record ProductCreate(
         @NotBlank String nameProduct,
         String description,
         @NotNull @Positive BigDecimal price,

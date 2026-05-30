@@ -3,7 +3,7 @@ package dev.matheus.dto;
 import java.math.BigDecimal;
 import java.util.List;
 
-public record OrderResponseDTO(
+public record OrderResponse(
         Long id,
         List<OrderItemResponseDTO> items,
         BigDecimal totalPrice

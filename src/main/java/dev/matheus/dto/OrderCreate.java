@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Positive;
 
 import java.util.List;
 
-public record OrderCreateDTO(
+public record OrderCreate(
         @NotEmpty List<OrderItemDTO> items
 ) {
     public record OrderItemDTO(

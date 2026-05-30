@@ -1,7 +1,7 @@
 package dev.matheus.service;
 
-import dev.matheus.dto.ProductCreateDTO;
-import dev.matheus.dto.ProductUpdateDTO;
+import dev.matheus.dto.ProductCreate;
+import dev.matheus.dto.ProductUpdate;
 import dev.matheus.exceptions.ResourceNotFoundException;
 import dev.matheus.model.Product;
 import dev.matheus.repository.ProductRepository;
@@ -27,7 +27,7 @@ public class ProductService {
                 .orElseThrow(() -> new ResourceNotFoundException("Produto não encontrado com o ID: " + id));
     }
 
-    public Product create(ProductCreateDTO dto) {
+    public Product create(ProductCreate dto) {
         Product newProduct = new Product();
 
         newProduct.setNameProduct(dto.nameProduct());
@@ -38,7 +38,7 @@ public class ProductService {
         return repository.save(newProduct);
     }
 
-    public Product update(Long id, ProductUpdateDTO dto) {
+    public Product update(Long id, ProductUpdate dto) {
         Product productFound = findById(id);
 
         if(dto.nameProduct() != null && !dto.nameProduct().isBlank()) productFound.setNameProduct(dto.nameProduct());

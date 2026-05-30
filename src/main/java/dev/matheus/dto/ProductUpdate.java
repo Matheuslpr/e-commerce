@@ -2,8 +2,7 @@ package dev.matheus.dto;
 
 import java.math.BigDecimal;
 
-public record ProductResponseDTO(
-        Long id,
+public record ProductUpdate(
         String nameProduct,
         String description,
         BigDecimal price,
