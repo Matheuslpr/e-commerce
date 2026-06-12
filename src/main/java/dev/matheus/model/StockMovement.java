@@ -2,6 +2,8 @@ package dev.matheus.model;
 
 import dev.matheus.model.enums.MovementType;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import java.time.LocalDateTime;
 
@@ -12,20 +14,29 @@ public class StockMovement {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-
-    @ManyToOne
-    @JoinColumn(name = "product_id")
+    @NotNull
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "product_id", nullable = false)
     private Product product;
 
-
-    @Column(name = "movement_type")
+    @NotNull
+    @Column(name = "movement_type", nullable = false)
     @Enumerated(EnumType.STRING)
     private MovementType movementType;
 
+    @NotNull
+    @Positive
+    @Column(nullable = false)
     private Integer quantity;
 
-    @Column(name = "created_at")
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
+
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = LocalDateTime.now();
+    }
+
 
     // Getters and Setters
 
@@ -37,20 +48,20 @@ public class StockMovement {
         this.id = id;
     }
 
-    public Product getProduct() {
-        return product;
-    }
-
-    public void setProduct(Product product) {
-        this.product = product;
-    }
-
     public MovementType getMovementType() {
         return movementType;
     }
 
     public void setMovementType(MovementType movementType) {
         this.movementType = movementType;
+    }
+
+    public Product getProduct() {
+        return product;
+    }
+
+    public void setProduct(Product product) {
+        this.product = product;
     }
 
     public Integer getQuantity() {
