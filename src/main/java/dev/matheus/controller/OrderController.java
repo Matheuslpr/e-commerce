@@ -8,10 +8,11 @@ import dev.matheus.service.OrderService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/orders")
@@ -25,7 +26,24 @@ public class OrderController {
         this.mapper = mapper;
     }
 
+    @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
+    public ResponseEntity<List<OrderResponse>> findAll() {
+        List<OrderResponse> orders = service.findAll()
+                .stream()
+                .map(mapper::convertToDto)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(orders);
+    }
+
+    @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
+    public ResponseEntity<OrderResponse> findById(@PathVariable Long id) {
+        return ResponseEntity.ok(mapper.convertToDto(service.findById(id)));
+    }
+
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     public ResponseEntity<OrderResponse> create(@RequestBody @Valid OrderCreate dto) {
         Order orderCreated = service.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(mapper.convertToDto(orderCreated));

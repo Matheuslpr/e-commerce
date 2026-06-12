@@ -10,6 +10,7 @@ import dev.matheus.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,6 +29,7 @@ public class ProductController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     public ResponseEntity<List<ProductResponse>> findAll() {
         List<ProductResponse> product = productService.findAll()
                 .stream()
@@ -38,24 +40,28 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     public ResponseEntity<ProductResponse> findById(@PathVariable Long id) {
         Product product = productService.findById(id);
         return ResponseEntity.ok(mapper.convertToResponseToDto(product));
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN')")
     public ResponseEntity<ProductResponse> create(@RequestBody @Valid ProductCreate dto) {
         Product productSaved = productService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(mapper.convertToResponseToDto(productSaved));
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN')")
     public ResponseEntity<ProductResponse> update(@RequestBody @Valid ProductUpdate dto, @PathVariable Long id) {
         Product productUpdated = productService.update(id, dto);
         return ResponseEntity.ok(mapper.convertToResponseToDto(productUpdated));
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         productService.delete(id);
         return ResponseEntity.noContent().build();
