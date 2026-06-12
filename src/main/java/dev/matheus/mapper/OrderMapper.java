@@ -25,7 +25,8 @@ public class OrderMapper {
         return new OrderResponse(
                 order.getId(),
                 items,
-                order.getTotalPrice()
+                order.getTotalPrice(),
+                order.getCreatedAt()
         );
     }
 }
