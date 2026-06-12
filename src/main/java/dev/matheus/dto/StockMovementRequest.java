@@ -7,6 +7,6 @@ import jakarta.validation.constraints.Positive;
 public record StockMovementRequest(
         @NotNull MovementType movementType,
         @NotNull @Positive Long productId,
-        @NotNull Integer quantity
+        @NotNull @Positive Integer quantity
 ) {
 }
