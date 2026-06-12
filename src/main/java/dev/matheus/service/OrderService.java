@@ -2,49 +2,54 @@ package dev.matheus.service;
 
 import dev.matheus.dto.OrderCreate;
 import dev.matheus.exceptions.BusinessException;
+import dev.matheus.exceptions.ResourceNotFoundException;
 import dev.matheus.model.Order;
 import dev.matheus.model.OrderItem;
 import dev.matheus.model.Product;
 import dev.matheus.repository.OrderRepository;
-import dev.matheus.repository.ProductRepository;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Service
 public class OrderService {
 
     private final OrderRepository repository;
     private final ProductService productService;
-    private final ProductRepository productRepository;
 
-    public OrderService(OrderRepository repository, ProductService productService, ProductRepository productRepository) {
+    public OrderService(OrderRepository repository, ProductService productService) {
         this.repository = repository;
         this.productService = productService;
-        this.productRepository = productRepository;
+
+    }
+
+    @Transactional(readOnly = true)
+    public List<Order> findAll() {
+        return repository.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public Order findById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Pedido não encontrado com o ID: " + id));
     }
 
     @Transactional
     public Order create(OrderCreate dto) {
         Order order = new Order();
-
         BigDecimal total = BigDecimal.ZERO;
 
         for (OrderCreate.OrderItemDTO itemDto : dto.items()) {
             Product product = productService.findById(itemDto.productId());
-
-            if (itemDto.quantity() <= 0) {
-                throw new BusinessException("Quantidade deve ser maior que zero");
-            }
 
             if (product.getQuantity() < itemDto.quantity()) {
                 throw new BusinessException("Estoque insuficiente para o produto: " + product.getNameProduct());
             }
 
             BigDecimal unitPrice = product.getPrice();
-            BigDecimal quantity = BigDecimal.valueOf(itemDto.quantity());
-            BigDecimal subtotal = unitPrice.multiply(quantity);
+            BigDecimal subtotal = unitPrice.multiply(BigDecimal.valueOf(itemDto.quantity()));
 
             OrderItem orderItem = new OrderItem();
             orderItem.setProduct(product);
@@ -53,17 +58,11 @@ public class OrderService {
             orderItem.setOrder(order);
 
             order.getItems().add(orderItem);
-
-            product.setQuantity(product.getQuantity() - itemDto.quantity());
-            productRepository.save(product);
-
+            productService.decreaseStock(product, itemDto.quantity());
             total = total.add(subtotal);
         }
 
         order.setTotalPrice(total);
-
-        Order saved = repository.save(order);
-
-        return saved;
+        return repository.save(order);
     }
 }
