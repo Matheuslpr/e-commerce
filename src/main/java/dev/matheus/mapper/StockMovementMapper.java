@@ -12,7 +12,8 @@ public class StockMovementMapper {
                 stockMovement.getId(),
                 stockMovement.getProduct().getId(),
                 stockMovement.getMovementType(),
-                stockMovement.getQuantity()
+                stockMovement.getQuantity(),
+                stockMovement.getCreatedAt()
         );
     }
 }
