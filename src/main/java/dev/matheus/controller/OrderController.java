@@ -1,5 +1,6 @@
 package dev.matheus.controller;
 
+import dev.matheus.doc.OrderControllerDoc;
 import dev.matheus.dto.OrderCreate;
 import dev.matheus.dto.OrderResponse;
 import dev.matheus.mapper.OrderMapper;
@@ -16,7 +17,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/orders")
-public class OrderController {
+public class OrderController implements OrderControllerDoc {
 
     private final OrderService service;
     private final OrderMapper mapper;

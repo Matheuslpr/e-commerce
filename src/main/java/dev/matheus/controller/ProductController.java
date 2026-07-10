@@ -1,6 +1,7 @@
 package dev.matheus.controller;
 
 
+import dev.matheus.doc.ProductControllerDoc;
 import dev.matheus.dto.ProductCreate;
 import dev.matheus.dto.ProductResponse;
 import dev.matheus.dto.ProductUpdate;
@@ -18,7 +19,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/products")
-public class ProductController {
+public class ProductController implements ProductControllerDoc {
 
     private final ProductService productService;
     private final  ProductMapper mapper;
@@ -55,7 +56,7 @@ public class ProductController {
 
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN')")
-    public ResponseEntity<ProductResponse> update(@RequestBody @Valid ProductUpdate dto, @PathVariable Long id) {
+    public ResponseEntity<ProductResponse> update(@PathVariable Long id, @RequestBody @Valid ProductUpdate dto) {
         Product productUpdated = productService.update(id, dto);
         return ResponseEntity.ok(mapper.convertToResponseToDto(productUpdated));
     }

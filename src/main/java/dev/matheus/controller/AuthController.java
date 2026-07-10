@@ -1,5 +1,6 @@
 package dev.matheus.controller;
 
+import dev.matheus.doc.AuthControllerDoc;
 import dev.matheus.dto.LoginRequest;
 import dev.matheus.dto.LoginResponse;
 import dev.matheus.dto.Register;
@@ -19,7 +20,8 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/auth")
 
-public class AuthController {
+public class AuthController implements AuthControllerDoc {
+
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final AuthService authService;

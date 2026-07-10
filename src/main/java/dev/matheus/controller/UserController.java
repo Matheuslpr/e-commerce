@@ -1,5 +1,6 @@
 package dev.matheus.controller;
 
+import dev.matheus.doc.UserControllerDoc;
 import dev.matheus.dto.UserResponse;
 import dev.matheus.mapper.UserMapper;
 import dev.matheus.model.Users;
@@ -16,7 +17,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/user")
-public class UserController {
+public class UserController implements UserControllerDoc {
 
     private final UserService service;
     private final UserMapper mapper;

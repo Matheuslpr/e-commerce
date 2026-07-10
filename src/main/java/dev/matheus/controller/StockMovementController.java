@@ -1,6 +1,7 @@
 package dev.matheus.controller;
 
 
+import dev.matheus.doc.StockMovementControllerDoc;
 import dev.matheus.dto.StockMovementRequest;
 import dev.matheus.dto.StockMovementResponse;
 import dev.matheus.service.StockMovementService;
@@ -14,9 +15,9 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/stock_movements")
-public class StockMovementController {
+public class StockMovementController implements StockMovementControllerDoc {
 
-    private StockMovementService service;
+    private final StockMovementService service;
 
     public StockMovementController(StockMovementService service) {
         this.service = service;
